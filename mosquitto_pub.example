@@ -1,0 +1,5 @@
+# Copy beside config.ini as mosquitto_pub (root:linux-status-mqtt, mode 0640).
+# Native Mosquitto client config: one option per line, no shell quoting.
+# Remove the two options for a broker that permits anonymous clients.
+-u linux-status
+-P REPLACE_WITH_YOUR_BROKER_PASSWORD

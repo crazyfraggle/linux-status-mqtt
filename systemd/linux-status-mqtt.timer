@@ -1,0 +1,12 @@
+[Unit]
+Description=Report Linux status at boot and every five minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+AccuracySec=1s
+Unit=linux-status-mqtt.service
+
+[Install]
+WantedBy=timers.target

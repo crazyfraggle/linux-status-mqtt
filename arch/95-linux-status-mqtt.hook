@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Record last package upgrade for Linux MQTT status
+When = PostTransaction
+Exec = /usr/bin/python3 /usr/local/lib/linux-status-mqtt/record-package-upgrade.py

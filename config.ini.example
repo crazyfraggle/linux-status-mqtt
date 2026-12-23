@@ -1,0 +1,14 @@
+[reporter]
+# Keep this stable once discovered; use a different ID on every machine.
+# Empty defaults to hostname (which must then use only A-Z, a-z, 0-9, _ or -).
+machine_id =
+topic_prefix = linux
+discovery_prefix = homeassistant
+upgrade_timestamp_file = /var/lib/linux-status-mqtt/last-package-upgrade
+
+[mqtt]
+host = mqtt.example.net
+port = 1883
+# Credentials go in the separate protected mosquitto_pub file beside this file.
+# For TLS, use port 8883 and set a CA certificate or system CA bundle.
+ca_file =

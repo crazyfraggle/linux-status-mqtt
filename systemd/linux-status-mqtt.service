@@ -1,0 +1,26 @@
+[Unit]
+Description=Publish lightweight Linux status to MQTT
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=linux-status-mqtt
+Group=linux-status-mqtt
+ExecStart=/usr/bin/python3 /usr/local/lib/linux-status-mqtt/linux-status-mqtt.py
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
