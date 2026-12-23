@@ -159,8 +159,9 @@ journalctl -u linux-status-mqtt.service -n 50 --no-pager
 A successful oneshot normally becomes **inactive (dead)** between runs; that
 does not mean the timer is broken. Failed runs are logged and retried at the next
 timer firing. Network-online ordering cannot guarantee broker availability.
-Each publish uses QoS 1, a 10-second client timeout, and a 12-second subprocess
-deadline; the whole oneshot is limited to 120 seconds. No retries run in a loop.
+Each publish uses QoS 1 and a 12-second Python subprocess deadline; the whole
+oneshot is limited to 120 seconds. No retries run in a loop. The reporter avoids
+the `-W` client option, which Mosquitto 2.1 no longer supports.
 
 In Home Assistant, open **Settings > Devices & services > MQTT > Devices**.
 The device name should match the hostname. No manual MQTT sensor YAML is needed.

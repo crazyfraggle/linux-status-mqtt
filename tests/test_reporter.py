@@ -140,7 +140,7 @@ class ReporterTests(unittest.TestCase):
             self.assertNotIn("NOT_A_REAL_PASSWORD", " ".join(args[0]))
             self.assertNotIn("-r", args[0])
             self.assertIn("--cafile", args[0])
-            self.assertEqual(args[0][args[0].index("-W") + 1], "10")
+            self.assertNotIn("-W", args[0])
             self.assertEqual(args[0][args[0].index("-q") + 1], "1")
             self.assertEqual(kwargs["env"]["XDG_CONFIG_HOME"], str(self.directory))
             self.assertEqual(kwargs["timeout"], 12)

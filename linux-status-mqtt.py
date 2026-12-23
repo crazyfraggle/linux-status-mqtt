@@ -15,7 +15,7 @@ import time
 
 
 EXPIRE_AFTER = 900
-PUBLISH_TIMEOUT = 10
+PUBLISH_TIMEOUT = 12
 SENSORS = (
     ("hostname", "Hostname", None, None, None),
     ("kernel", "Running kernel", None, None, None),
@@ -132,7 +132,7 @@ def publish(settings, topic, payload, retained):
     with client_config.open():
         pass
     command = ["mosquitto_pub", "-h", settings["host"], "-p", str(settings["port"]),
-               "-q", "1", "-W", str(PUBLISH_TIMEOUT), "-t", topic, "-s"]
+               "-q", "1", "-t", topic, "-s"]
     if settings["ca_file"]:
         command.extend(["--cafile", settings["ca_file"]])
     if retained:
@@ -142,7 +142,7 @@ def publish(settings, topic, payload, retained):
     # A malformed native config can contain secrets in stderr; do not log it.
     result = subprocess.run(command, input=payload, text=True, env=environment,
                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                            timeout=PUBLISH_TIMEOUT + 2, check=False)
+                            timeout=PUBLISH_TIMEOUT, check=False)
     if result.returncode:
         raise RuntimeError(f"mosquitto_pub failed (exit {result.returncode}) for {topic}; "
                            "check broker connectivity, permissions and native client config")
